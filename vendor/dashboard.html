@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard</title>
+    <link rel="stylesheet" href="../assets/styles_vendor.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to Vendor Dashboard</h1>
+        <nav>
+            <a href="add_stock.html">Add Stock</a>
+            <a href="requests_stock.html">Manage Stock Requests</a>
+            <a href="delivery.html">Delivery Management</a>
+            <a href="../index.html" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Vendor Dashboard</h2>
+            <p>Welcome to your dashboard. From here, you can manage your stock, handle supply requests, and manage product deliveries.</p>
+
+            <div class="dashboard-actions">
+                <h3>Quick Actions:</h3>
+                <ul>
+                    <li><a href="add_stock.html">Add Product Stock</a></li>
+                    <li><a href="requests_stock.html">View Stock Requests</a></li>
+                    <li><a href="delivery.html">Manage Deliveries</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Vendor Portal. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Logout function to remove session data
+        function logout() {
+            localStorage.removeItem("currentUser");
+            window.location.href = "../index.html"; // Redirect to homepage on logout
+        }
+    </script>
+</body>
+</html>

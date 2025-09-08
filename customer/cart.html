@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Cart</title>
+    <link rel="stylesheet" href="../assets/styles_customer.css">
+</head>
+<body>
+    <header>
+        <h1>Cart</h1>
+        <nav>
+            <a href="dashboard.html">Back to Dashboard</a>
+            <a href="order.html">Proceed to Order</a>
+            <a href="../index.html" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Your Cart</h2>
+        <div id="cart-items">
+            <!-- Cart items will be dynamically populated -->
+        </div>
+        <div id="total">
+            <h3>Total: $<span id="total-price">0</span></h3>
+        </div>
+        <button onclick="clearCart()">Clear Cart</button>
+    </main>
+
+    <script>
+        // Load cart items from localStorage
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const productList = document.getElementById("cart-items");
+            let totalPrice = 0;
+            productList.innerHTML = "";
+
+            if (cart.length === 0) {
+                productList.innerHTML = "<p>Your cart is empty.</p>";
+                document.getElementById("total-price").textContent = totalPrice.toFixed(2);
+                return;
+            }
+
+            cart.forEach(productId => {
+                const product = getProductById(productId);
+                if (product) {
+                    const productCard = document.createElement("div");
+                    productCard.className = "product-card";
+                    productCard.innerHTML = `
+                        <h3>${product.name}</h3>
+                        <p>Price: $${product.price}</p>
+                        <button onclick="removeFromCart('${product.id}')">Remove</button>
+                    `;
+                    productList.appendChild(productCard);
+                    totalPrice += product.price;
+                }
+            });
+
+            document.getElementById("total-price").textContent = totalPrice.toFixed(2);
+        }
+
+        // Get product details by ID (Simulate product data retrieval)
+        function getProductById(productId) {
+            const products = JSON.parse(localStorage.getItem("products")) || [];
+            return products.find(product => product.id === productId);
+        }
+
+        // Remove product from cart
+        function removeFromCart(productId) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart = cart.filter(id => id !== productId);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            loadCart(); // Refresh cart
+        }
+
+        // Clear all items from the cart
+        function clearCart() {
+            localStorage.removeItem("cart");
+            loadCart(); // Refresh cart
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem("currentUser");
+        }
+
+        // Run loadCart when page is loaded
+        document.addEventListener("DOMContentLoaded", loadCart);
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Generator</title>
+    <link rel="stylesheet" href="../assets/styles_shopOwner.css">
+</head>
+<body>
+    <header>
+        <h1>Generate Bill for Order</h1>
+        <nav>
+            <a href="dashboard.html">Back to Dashboard</a>
+            <a href="../index.html" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Enter Order Details</h2>
+        <form id="bill-form">
+            <label for="order-id">Order ID:</label>
+            <input type="text" id="order-id" placeholder="Enter order ID" required>
+
+            <label for="customer-name">Customer Name:</label>
+            <input type="text" id="customer-name" placeholder="Enter customer name" required>
+
+            <label for="product-list">Products Ordered (Comma Separated):</label>
+            <input type="text" id="product-list" placeholder="Enter products ordered" required>
+
+            <label for="product-quantity">Quantity of Products (Comma Separated):</label>
+            <input type="text" id="product-quantity" placeholder="Enter quantity for each product" required>
+
+            <label for="total-amount">Total Amount ($):</label>
+            <input type="number" id="total-amount" placeholder="Enter total amount" required min="0" step="0.01">
+
+            <button type="button" onclick="generateBill()">Generate Bill</button>
+        </form>
+
+        <div id="bill-summary" style="display: none;">
+            <h3>Bill Summary</h3>
+            <p><strong>Order ID:</strong> <span id="bill-order-id"></span></p>
+            <p><strong>Customer Name:</strong> <span id="bill-customer-name"></span></p>
+            <p><strong>Products Ordered:</strong> <span id="bill-products"></span></p>
+            <p><strong>Quantity:</strong> <span id="bill-quantity"></span></p>
+            <p><strong>Total Amount:</strong> $<span id="bill-total-amount"></span></p>
+            <button onclick="printBill()">Print Bill</button>
+        </div>
+    </main>
+
+    <script>
+        // Function to generate the bill
+        function generateBill() {
+            const orderId = document.getElementById("order-id").value;
+            const customerName = document.getElementById("customer-name").value;
+            const products = document.getElementById("product-list").value.split(",");
+            const quantities = document.getElementById("product-quantity").value.split(",");
+            const totalAmount = parseFloat(document.getElementById("total-amount").value);
+
+            // Validate input fields
+            if (!orderId || !customerName || !products || !quantities || !totalAmount) {
+                alert("Please fill in all the fields.");
+                return;
+            }
+
+            // Show bill summary
+            document.getElementById("bill-order-id").textContent = orderId;
+            document.getElementById("bill-customer-name").textContent = customerName;
+            document.getElementById("bill-products").textContent = products.join(", ");
+            document.getElementById("bill-quantity").textContent = quantities.join(", ");
+            document.getElementById("bill-total-amount").textContent = totalAmount.toFixed(2);
+
+            // Display the bill summary section
+            document.getElementById("bill-summary").style.display = "block";
+        }
+
+        // Function to print the bill
+        function printBill() {
+            const printContent = document.getElementById("bill-summary").innerHTML;
+            const printWindow = window.open("", "", "width=600,height=600");
+            printWindow.document.write("<html><head><title>Bill</title></head><body>");
+            printWindow.document.write(printContent);
+            printWindow.document.write("</body></html>");
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem("currentUser");
+            window.location.href = "../index.html"; // Redirect to homepage on logout
+        }
+    </script>
+</body>
+</html>
